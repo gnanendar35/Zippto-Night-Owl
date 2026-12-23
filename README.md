@@ -53,12 +53,12 @@ Python, Pandas, Matplotlib, Seaborn, SQLite, SQL, Streamlit and Plotly.
 
 ## Run the Dashboard
 
-Install dependencies using: pip install -r requirements.txt`n
-Ensure outputs/zippto_night_owl.db exists, then run: streamlit run dashboard/app.py`n
+Install dependencies using: pip install -r requirements.txt
+Ensure outputs/zippto_night_owl.db exists, then run: streamlit run dashboard/app.py
 ## Detailed Report
 
 See
-eports/project_report.md for answers to all twelve business questions and the detailed analysis.
+reports/project_report.md for answers to all twelve business questions and the detailed analysis.
 
 ## Conclusion
 
