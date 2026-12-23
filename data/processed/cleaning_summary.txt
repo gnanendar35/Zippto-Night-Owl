@@ -1,0 +1,27 @@
+ZIPPTO NIGHT OWL - FINAL CLEANING SUMMARY
+=======================================================
+Raw rows: 340249
+Unique order IDs: 336547
+Duplicate groups: 3702
+Extra duplicate rows: 3702
+Raw test rows: 917
+Unique test orders excluded: 900
+Final cleaned rows: 335647
+
+STATUS COUNTS
+Delivered: 316981
+Refunded: 10005
+Cancelled: 8661
+
+REFUND VALIDATION
+Matched: 10005
+Unmatched: 0
+Customer mismatches: 0
+
+OUTPUT FILES
+orders_cleaned.csv
+refunds_cleaned.csv
+duplicate_audit.csv
+cleaning_summary.txt
+
+FINAL CLEANING COMPLETED
