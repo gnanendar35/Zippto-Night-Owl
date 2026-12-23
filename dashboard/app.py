@@ -14,11 +14,11 @@ import plotly.graph_objects as go
 
 ROOT = Path(__file__).resolve().parents[1]
 
-DB = ROOT / "outputs" / "zippto_night_owl.db"
-STORE_COST_FILE = ROOT / "outputs" / "store_night_economics.csv"
-ASSIGNMENT_FILE = ROOT / "data" / "raw" / "experiment_assignment.csv"
-RIDER_COST_FILE = ROOT / "data" / "raw" / "cost_rider_by_hour.csv"
-COST_FILE = ROOT / "data" / "raw" / "cost_sheet.json"
+DB = ROOT / "deployment_data" / "zippto_night_owl.db"
+STORE_COST_FILE = ROOT / "deployment_data" / "store_night_economics.csv"
+ASSIGNMENT_FILE = ROOT / "deployment_data" / "experiment_assignment.csv"
+RIDER_COST_FILE = ROOT / "deployment_data" / "cost_rider_by_hour.csv"
+COST_FILE = ROOT / "deployment_data" / "cost_sheet.json"
 
 LAUNCH_DATE = "2026-09-28"
 NIGHT_HOURS = [0, 1, 2, 3]
