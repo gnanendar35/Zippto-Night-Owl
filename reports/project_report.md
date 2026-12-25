@@ -10,7 +10,7 @@
 
 Zippto Night Owl is a business analytics project evaluating the operational and financial performance of late-night food delivery operations.
 
-The analysis focuses on orders placed between 00:00 and 04:00 IST, comparing night operations with daytime operations after the night-delivery launch.
+The analysis focuses on orders placed between 00:00 and 03:59  IST, comparing night operations with daytime operations after the night-delivery launch.
 
 The findings reveal an important business challenge: night orders have a better on-time delivery rate and strong customer repeat behaviour, but the current night operation generates negative contribution margin per order.
 
@@ -172,13 +172,12 @@ Night repeat rate: **85.72%**.
 
 Refund rate is calculated using refunded GMV as a percentage of original positive GMV, classified by the original order's timestamp.
 
-| Period | Refund GMV | Original GMV | Refund rate |
+| Period | Refunded GMV | Delivered GMV | Refund rate |
 |---|---:|---:|---:|
-| Night | ₹378,998.28 | ₹14,536,069.40 | 2.61% |
-| Day | ₹1,503,782.75 | ₹85,154,783.51 | 1.77% |
+| Night | ₹378,998.28 | ₹13,940,154.26 | 2.72% |
+| Day | ₹1,503,782.75 | ₹83,063,651.18 | 1.81% |
 
-Night operations have a higher refund rate by 0.84 percentage points.
-
+Night operations have a higher refund rate by 0.91 percentage points.
 ### Q10. Duplicate order rows removed
 
 **3,702 extra duplicate rows** were removed during data cleaning.
@@ -254,3 +253,75 @@ The project demonstrates an end-to-end analytics workflow covering data cleaning
 
 **Project:** Zippto Night Owl
 **Tools:** Python | Pandas | SQL | SQLite | Streamlit | Plotly
+
+# CFO MEMO – ZIPPTО NIGHT OWL
+
+**To:** Chief Financial Officer (CFO)  
+**From:** Gnanendar Reddy, Data Analyst (Project Author)  
+**Subject:** Financial Performance and Recommendations for Night Delivery Operations
+
+## 1. Executive Summary
+
+Our analysis shows that night delivery has strong customer demand and repeat behaviour. However, the current night operations are financially unprofitable.
+
+Night orders contribute 16.89% of total delivered orders, but the operation records a negative contribution of ₹22.78 per order. We recommend improving operational efficiency before expanding night delivery.
+
+## 2. Night Operations – Financial Performance
+
+| Metric | Night Performance |
+|---|---:|
+| Delivered Orders | 29,343 |
+| Share of Delivered Orders | 16.89% |
+| Average Order Value (AOV) | ₹475.08 |
+| On-Time Delivery Rate | 80.31% |
+| Net Revenue | ₹33,36,581.57 |
+| Rider Cost | ₹17,01,894 |
+| Packaging Cost | ₹2,05,401 |
+| Fixed Store Cost | ₹20,97,600 |
+| Total Contribution | -₹6,68,313.43 |
+| Contribution per Order | -₹22.78 |
+| Repeat Customer Rate | 85.72% |
+| Refund Rate | 2.72% |
+
+## 3. Key Business Concerns
+
+**Negative Contribution:** Night operations currently lose ₹22.78 per delivered order. The cost structure needs improvement.
+
+**City-Level Profitability:** Hyderabad (-₹53.96 per order) and Gurugram (-₹52.41 per order) show particularly weak contribution.
+
+**Lower Average Order Value:** Night AOV is ₹475.08 compared with ₹575.30 during the day.
+
+**Refund Rate:** Night refunds are 2.72%, compared with 1.81% during the day.
+
+**Customer Retention:** The 85.72% night repeat customer rate indicates strong customer engagement and an opportunity to improve profitability.
+
+## 4. Recommended Actions
+
+1. **Improve Store Utilisation:** Review stores with low night order volumes and optimise operating hours.
+2. **Optimise Rider Allocation:** Match rider availability with hourly demand to reduce delivery costs.
+3. **Focus on Weak Cities:** Review Hyderabad and Gurugram operations and identify cost-reduction opportunities.
+4. **Increase Average Order Value:** Test bundles, add-on products and minimum basket incentives.
+5. **Reduce Refunds:** Investigate common refund reasons and improve order accuracy.
+6. **Evaluate Free Delivery Carefully:** The experiment showed 14.85% higher delivered orders per assigned user in the free-delivery group. However, additional orders must generate positive incremental contribution before expanding the offer.
+
+## 5. KPIs to Monitor
+
+- Contribution per delivered order
+- Night revenue and order volume
+- Rider cost per order
+- Store utilisation
+- Average Order Value
+- Refund rate
+- On-time delivery rate
+- Repeat customer rate
+- Incremental contribution from promotions
+
+## 6. Final Recommendation
+
+We recommend **not expanding night operations uniformly under the current cost structure**.
+
+Management should first improve rider efficiency, store utilisation, average order value and city-level profitability. Expansion should be considered only when night operations demonstrate sustainable positive contribution.
+
+The strong repeat customer rate and delivery performance provide a good foundation. With targeted operational improvements, Zippto can work towards making night delivery financially sustainable.
+
+**Prepared for management decision-making – Zippto Night Owl Analytics Project.**
