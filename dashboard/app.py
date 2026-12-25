@@ -591,8 +591,12 @@ def load_data():
             "SELECT * FROM refunds WHERE COALESCE(is_test, 0) = 0",
             con
         )
+
     finally:
         con.close()
+
+    orders["status"] = orders["status"].astype("category")
+    orders["city"] = orders["city"].astype("category")
 
     orders["created_at"] = pd.to_datetime(
         orders["created_at"], errors="coerce"
