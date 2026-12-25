@@ -106,6 +106,22 @@ h1 {
 h2 { font-size: 1.65rem !important; }
 h3 { font-size: 1.15rem !important; }
 
+
+/* HIGH VISIBILITY SIDEBAR TOGGLE */
+[data-testid="stSidebarCollapseButton"] button,
+[data-testid="stSidebarCollapsedControl"] button {
+    background: linear-gradient(135deg, #7C3AED, #0891B2) !important;
+    border: 1px solid #67E8F9 !important;
+    border-radius: 10px !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 0 12px rgba(34,211,238,0.45) !important;
+}
+[data-testid="stSidebarCollapseButton"] button svg,
+[data-testid="stSidebarCollapsedControl"] button svg {
+    color: #FFFFFF !important;
+    stroke: #FFFFFF !important;
+}
+
 /* GLASS SIDEBAR */
 section[data-testid="stSidebar"] {
     background:
@@ -985,84 +1001,6 @@ experiment_lift = (
 
 
 # ============================================================
-# 7. SIDEBAR NAVIGATION
-# ============================================================
-
-with st.sidebar:
-
-    st.markdown("""
-    <div style="padding: 8px 0 22px 0;">
-        <div style="font-size: 2.1rem; color:#A78BFA;">✦</div>
-        <div style="
-            font-family: Space Grotesk;
-            font-size: 1.55rem;
-            font-weight: 800;
-            color: #F5F5EF;">
-            Zippto
-        </div>
-        <div style="
-            color: #A78BFA;
-            font-size: 0.80rem;
-            font-weight: 800;
-            letter-spacing: 3px;">
-            NIGHT OWL
-        </div>
-        <div style="
-            color: #A5B4D0;
-            font-size: 0.76rem;
-            margin-top: 7px;">
-            Operations Intelligence
-        </div>
-    </div>
-    """, unsafe_allow_html=True)
-
-    st.divider()
-
-    st.markdown(
-        '<div class="section-kicker">WORKSPACE</div>',
-        unsafe_allow_html=True
-    )
-
-    section = st.radio(
-        "Navigate",
-        [
-            "📊 Executive Overview",
-            "🌗 Night vs Day",
-            "🏙️ City Economics",
-            "👥 Customers & Refunds",
-            "🧪 Experiment Analysis"
-        ],
-        label_visibility="collapsed"
-    )
-
-    st.divider()
-
-    st.markdown(
-        '<div class="section-kicker">PROJECT SNAPSHOT</div>',
-        unsafe_allow_html=True
-    )
-
-    st.metric(
-        "All-time delivered orders",
-        f"{total_delivered:,}"
-    )
-
-    st.metric(
-        "Launch-period night orders",
-        f"{night_count:,}"
-    )
-
-    st.metric(
-        "Night contribution / order",
-        money(night_summary["Contribution per order"])
-    )
-
-    st.divider()
-
-    st.caption("Night = 00:00–03:59 IST")
-
-
-# ============================================================
 # NIGHT_OWL_3D_INTRO
 # ============================================================
 
@@ -1339,6 +1277,86 @@ if not st.session_state.get("night_owl_intro_seen", False):
             st.rerun()
 
     st.stop()
+
+
+# 7. SIDEBAR NAVIGATION
+# ============================================================
+
+with st.sidebar:
+
+    st.markdown("""
+    <div style="padding: 8px 0 22px 0;">
+        <div style="font-size: 2.1rem; color:#A78BFA;">✦</div>
+        <div style="
+            font-family: Space Grotesk;
+            font-size: 1.55rem;
+            font-weight: 800;
+            color: #F5F5EF;">
+            Zippto
+        </div>
+        <div style="
+            color: #A78BFA;
+            font-size: 0.80rem;
+            font-weight: 800;
+            letter-spacing: 3px;">
+            NIGHT OWL
+        </div>
+        <div style="
+            color: #A5B4D0;
+            font-size: 0.76rem;
+            margin-top: 7px;">
+            Operations Intelligence
+        </div>
+    </div>
+    """, unsafe_allow_html=True)
+
+    st.divider()
+
+    st.markdown(
+        '<div class="section-kicker">WORKSPACE</div>',
+        unsafe_allow_html=True
+    )
+
+    section = st.radio(
+        "Navigate",
+        [
+            "📊 Executive Overview",
+            "🌗 Night vs Day",
+            "🏙️ City Economics",
+            "👥 Customers & Refunds",
+            "🧪 Experiment Analysis"
+        ],
+        label_visibility="collapsed"
+    )
+
+    st.divider()
+
+    st.markdown(
+        '<div class="section-kicker">PROJECT SNAPSHOT</div>',
+        unsafe_allow_html=True
+    )
+
+    st.metric(
+        "All-time delivered orders",
+        f"{total_delivered:,}"
+    )
+
+    st.metric(
+        "Launch-period night orders",
+        f"{night_count:,}"
+    )
+
+    st.metric(
+        "Night contribution / order",
+        money(night_summary["Contribution per order"])
+    )
+
+    st.divider()
+
+    st.caption("Night = 00:00–03:59 IST")
+
+
+# ============================================================
 
 # ============================================================
 # END NIGHT_OWL_3D_INTRO
